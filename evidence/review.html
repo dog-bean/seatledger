@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeatLedger · Enrolment review</title><style>
+*{box-sizing:border-box}
+:root{--ink:#17312e;--muted:#506661;--line:#d5dfd9;--green:#076653;--paper:#fcfdfb;--amber:#85450b}
+body{margin:0;background:#f2f5f1;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 28px 48px}
+header,.bar,summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand{font-size:20px;letter-spacing:-.6px;font-weight:750}
+.brand:before{content:"";display:inline-block;width:20px;height:20px;border:5px double var(--green);margin-right:9px;vertical-align:-3px}
+.tag,th,dt,.kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px}
+.tag{border:1px solid #aabeb5;border-radius:4px;color:var(--green);padding:4px 10px}
+h1,h2,p,dl,dd{margin:0}
+h1{font:normal clamp(34px,5.2vw,56px)/1.06 Georgia,serif;letter-spacing:-1.4px;margin:24px 0 12px}
+h2{font-size:21px;letter-spacing:-.5px;margin:25px 0 12px}
+.muted,.bar,dt,th{color:var(--muted)}
+.bar{font-size:14px}
+time,code,pre{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border-radius:10px;background:#133f38;color:white;overflow:hidden}
+.stats div{padding:17px 22px;border:1px solid #ffffff26}
+.stats dt{color:#c7e8dc}
+.stats dd{font-size:34px;font-weight:600;line-height:1.16;font-variant-numeric:tabular-nums;margin-top:4px}
+.panel{border:1px solid var(--line);background:var(--paper);border-radius:10px;overflow:hidden}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:left;padding:13px 16px;overflow-wrap:anywhere}
+th{background:#e7eee7}
+th:first-child,th:nth-child(2){width:16%}
+th:nth-child(3){width:26%}
+td{border-top:1px solid var(--line);font-size:15px}
+td:first-child{font-weight:650}
+.rule{font-size:13px;font-weight:bold;background:#e1f2eb;color:var(--green);padding:4px 8px;border-radius:4px;display:inline-block}
+.hold{background:#fff0dc;color:var(--amber)}
+.actions{display:flex;flex-wrap:wrap;gap:4px 7px}
+.actions span{border:1px solid var(--line);padding:2px 7px;border-radius:4px;font-size:14px;overflow-wrap:anywhere;max-width:100%}
+.note{font-size:14px;margin:-5px 0 14px}
+details+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:13px 16px;list-style:none;justify-content:flex-start;overflow-wrap:anywhere}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font-size:20px;color:var(--green)}
+details[open] summary:after{content:"−"}
+summary:hover,summary:focus-visible{background:#e8f1ea}
+.proof{padding:0 16px 16px;overflow-wrap:anywhere}
+.proof p{border-left:3px solid #82ac98;padding-left:12px}
+.proof dt,.pins dt{margin-top:12px}
+.proof pre{margin:5px 0 0;background:#edf2ee;padding:10px;border-radius:4px}
+.pins{border-top:1px solid var(--line);padding:0 16px 16px}
+@media screen and (max-width:720px){
+ main{padding:20px 14px}.stats{grid-template-columns:1fr 1fr}.stats div{padding:12px 14px}
+ table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 15px;gap:9px}
+ tr+tr{border-top:1px solid var(--line)}td{display:block;border:0;padding:0;min-width:0}
+ td:nth-child(n+3){grid-column:1/-1}
+ td:before{display:block;content:attr(data-label);font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px}
+}
+@media print{
+ @page{margin:14mm}
+ body,.panel,.stats,.stats dt,.rule,.proof pre,th{color:black;background:white}
+ main{padding:0}h1{font-size:28pt}h2{break-after:avoid}
+ .panel{overflow:visible}.stats div{border:1px solid #ccc;padding:8px}.stats dd{font-size:18pt}
+ th,td,summary{padding:8px}tr,details,.pins{break-inside:avoid}
+ details::details-content{content-visibility:visible;display:block}
+ details:not([open])>.proof{display:block!important}summary:after{display:none}
+ code,pre{font-size:9pt}
+}</style></head>
+<body><main>
+<header><div class="brand">SeatLedger</div><span class="tag">Offline demo</span></header>
+<h1>Enrolment review</h1>
+<div class="bar"><p>Synthetic data only. No emails or invitations were sent.</p><span>As of <time>2027-03-10T12:00:00Z</time></span></div>
+<dl class="stats"><div><dt>Cohorts</dt><dd>6</dd></div><div><dt>Seats reviewed</dt><dd>6</dd></div><div><dt>On hold</dt><dd>3</dd></div><div><dt>Planned actions</dt><dd>4</dd></div></dl>
+<h2>Decisions by seat</h2>
+<div class="panel"><table aria-label="Decisions by seat">
+<thead><tr><th scope="col">Cohort</th><th scope="col">Seat</th><th scope="col">Rule</th><th scope="col">Planned actions</th></tr></thead>
+<tbody><tr>
+    <td data-label="Cohort">Studio A</td>
+    <td data-label="Seat">S01</td>
+    <td data-label="Rule"><code class="rule">EARLY</code></td>
+    <td data-label="Planned actions"><div class="actions"><span>welcome</span></div></td>
+  </tr><tr>
+    <td data-label="Cohort">Studio B</td>
+    <td data-label="Seat">S02</td>
+    <td data-label="Rule"><code class="rule">WEEK</code></td>
+    <td data-label="Planned actions"><div class="actions"><span>access</span><span>week</span></div></td>
+  </tr><tr>
+    <td data-label="Cohort">Studio C</td>
+    <td data-label="Seat">S03</td>
+    <td data-label="Rule"><code class="rule">DAY</code></td>
+    <td data-label="Planned actions"><div class="actions"><span>day</span></div></td>
+  </tr><tr>
+    <td data-label="Cohort">Studio D</td>
+    <td data-label="Seat">S04</td>
+    <td data-label="Rule"><code class="rule hold">HOLD_CANCELLED</code></td>
+    <td data-label="Planned actions"><span class="muted">None</span></td>
+  </tr><tr>
+    <td data-label="Cohort">Studio E</td>
+    <td data-label="Seat">S05</td>
+    <td data-label="Rule"><code class="rule hold">HOLD_UNPAID</code></td>
+    <td data-label="Planned actions"><span class="muted">None</span></td>
+  </tr><tr>
+    <td data-label="Cohort">Studio F</td>
+    <td data-label="Seat">S06</td>
+    <td data-label="Rule"><code class="rule hold">HOLD_STARTED</code></td>
+    <td data-label="Planned actions"><span class="muted">None</span></td>
+  </tr></tbody></table></div>
+<h2>Rule evidence</h2>
+<p class="muted note">Expand a seat to read the retrieved rule. Receipts check retrieval integrity. They cannot confirm a payment, a delivery or the decision itself.</p>
+<div class="panel"><details>
+    <summary><strong>Studio A · S01</strong><code class="rule">EARLY</code></summary>
+    <div class="proof"><p>An active paid seat more than 168 elapsed hours before class is eligible for a welcome only. Keep access and both reminders pending. Use the seat reservation as identity across installments. A second paid event for that reservation does not create another welcome. Suppress successful action keys. If prior delivery is uncertain, reconcile before planning.</p><dl>
+      <dt>Receipt ID</dt><dd><code>qr_ce4d0b71fb1d4779bc49b165</code></dd>
+      <dt>Citation</dt><dd><pre>{
+  &quot;version&quot;: &quot;knolo-verified-answer-v1&quot;,
+  &quot;bundleSha256&quot;: &quot;sha256-5eb5707b114522d7b3f12890419d9785dd0b760087222af9e12b1df0233b9e45&quot;,
+  &quot;pack&quot;: {
+    &quot;byteSha256&quot;: &quot;ba3a5202a34038d3ed960e98ed867f9720a3009409ce6bf71264c04ddf2273cf&quot;,
+    &quot;stateRoot&quot;: &quot;sha256-362dc6fa87d8e35804ab9c5d7d636e9244626a35f8f6ac70900e3fc86197a704&quot;
+  }
+}</pre></dd>
+    </dl></div>
+  </details><details>
+    <summary><strong>Studio B · S02</strong><code class="rule">WEEK</code></summary>
+    <div class="proof"><p>An active paid seat with more than 24 and at most 168 hours left is eligible for welcome, classroom access and a week reminder, in that order. Include the exact seven-day boundary. Use elapsed UTC hours. Omit each action already recorded as successful for this seat. Never redirect an invitation to a different cohort.</p><dl>
+      <dt>Receipt ID</dt><dd><code>qr_2528811964df439db3b95360</code></dd>
+      <dt>Citation</dt><dd><pre>{
+  &quot;version&quot;: &quot;knolo-verified-answer-v1&quot;,
+  &quot;bundleSha256&quot;: &quot;sha256-cb18efa429cdd9bf255bbc66733a58416cb08b2c2080a107d3f280e399993896&quot;,
+  &quot;pack&quot;: {
+    &quot;byteSha256&quot;: &quot;ba3a5202a34038d3ed960e98ed867f9720a3009409ce6bf71264c04ddf2273cf&quot;,
+    &quot;stateRoot&quot;: &quot;sha256-362dc6fa87d8e35804ab9c5d7d636e9244626a35f8f6ac70900e3fc86197a704&quot;
+  }
+}</pre></dd>
+    </dl></div>
+  </details><details>
+    <summary><strong>Studio C · S03</strong><code class="rule">DAY</code></summary>
+    <div class="proof"><p>An active paid seat with positive time remaining and at most 24 hours left is eligible for welcome, classroom access and a day reminder. Include the exact 24-hour boundary. A late registrant gets no catch-up week reminder. Successful action keys suppress repeats. This is an intent list; a dispatcher must enforce dependencies.</p><dl>
+      <dt>Receipt ID</dt><dd><code>qr_d29f9bb7cd934483b25370a8</code></dd>
+      <dt>Citation</dt><dd><pre>{
+  &quot;version&quot;: &quot;knolo-verified-answer-v1&quot;,
+  &quot;bundleSha256&quot;: &quot;sha256-e6d62701108f615b92bbcf38f49fd56c948cd180f0880ce3f9364c762925c85b&quot;,
+  &quot;pack&quot;: {
+    &quot;byteSha256&quot;: &quot;ba3a5202a34038d3ed960e98ed867f9720a3009409ce6bf71264c04ddf2273cf&quot;,
+    &quot;stateRoot&quot;: &quot;sha256-362dc6fa87d8e35804ab9c5d7d636e9244626a35f8f6ac70900e3fc86197a704&quot;
+  }
+}</pre></dd>
+    </dl></div>
+  </details><details>
+    <summary><strong>Studio D · S04</strong><code class="rule hold">HOLD_CANCELLED</code></summary>
+    <div class="proof"><p>A cancellation effective by the planning instant closes that seat permanently. It takes priority over all other rules, even when a later installment succeeds. Produce no outbound actions. A new booking needs a new seat identifier. This hold does not revoke previously granted access or decide refunds.</p><dl>
+      <dt>Receipt ID</dt><dd><code>qr_deecfb9b636045a6af4d4f3e</code></dd>
+      <dt>Citation</dt><dd><pre>{
+  &quot;version&quot;: &quot;knolo-verified-answer-v1&quot;,
+  &quot;bundleSha256&quot;: &quot;sha256-5b3430cb655a5bdf1b5578e62ca79f8481faabeb853ba1a4bc518035c66b539d&quot;,
+  &quot;pack&quot;: {
+    &quot;byteSha256&quot;: &quot;ba3a5202a34038d3ed960e98ed867f9720a3009409ce6bf71264c04ddf2273cf&quot;,
+    &quot;stateRoot&quot;: &quot;sha256-362dc6fa87d8e35804ab9c5d7d636e9244626a35f8f6ac70900e3fc86197a704&quot;
+  }
+}</pre></dd>
+    </dl></div>
+  </details><details>
+    <summary><strong>Studio E · S05</strong><code class="rule hold">HOLD_UNPAID</code></summary>
+    <div class="proof"><p>For a seat with no effective cancellation, require a successful paid event dated at or before the planning instant. A future payment is ineligible. Without a qualifying event, produce no outbound actions, even if the session has already started. This exercise accepts event labels; it never establishes settlement independently.</p><dl>
+      <dt>Receipt ID</dt><dd><code>qr_3de957351aa648d383a21cff</code></dd>
+      <dt>Citation</dt><dd><pre>{
+  &quot;version&quot;: &quot;knolo-verified-answer-v1&quot;,
+  &quot;bundleSha256&quot;: &quot;sha256-0486cc50abe8d0da7203ec86c8989949730473fd0dbbd4ca12ecb300cbd4194f&quot;,
+  &quot;pack&quot;: {
+    &quot;byteSha256&quot;: &quot;ba3a5202a34038d3ed960e98ed867f9720a3009409ce6bf71264c04ddf2273cf&quot;,
+    &quot;stateRoot&quot;: &quot;sha256-362dc6fa87d8e35804ab9c5d7d636e9244626a35f8f6ac70900e3fc86197a704&quot;
+  }
+}</pre></dd>
+    </dl></div>
+  </details><details>
+    <summary><strong>Studio F · S06</strong><code class="rule hold">HOLD_STARTED</code></summary>
+    <div class="proof"><p>A paid seat without effective cancellation at or beyond the class start instant receives no new automated action. Equality counts as started. Do not send overdue reminders or issue access automatically. Route late enrollment questions to a human.</p><dl>
+      <dt>Receipt ID</dt><dd><code>qr_91526e92d2c243f7adb07756</code></dd>
+      <dt>Citation</dt><dd><pre>{
+  &quot;version&quot;: &quot;knolo-verified-answer-v1&quot;,
+  &quot;bundleSha256&quot;: &quot;sha256-9d9615df8a0ba7469d56858ed845932ca7773e4f400723fd2f5416eb25be9dd3&quot;,
+  &quot;pack&quot;: {
+    &quot;byteSha256&quot;: &quot;ba3a5202a34038d3ed960e98ed867f9720a3009409ce6bf71264c04ddf2273cf&quot;,
+    &quot;stateRoot&quot;: &quot;sha256-362dc6fa87d8e35804ab9c5d7d636e9244626a35f8f6ac70900e3fc86197a704&quot;
+  }
+}</pre></dd>
+    </dl></div>
+  </details>
+<dl class="pins"><dt>Image SHA-256</dt><dd><code>ba3a5202a34038d3ed960e98ed867f9720a3009409ce6bf71264c04ddf2273cf</code></dd>
+<dt>State root</dt><dd><code>sha256-362dc6fa87d8e35804ab9c5d7d636e9244626a35f8f6ac70900e3fc86197a704</code></dd></dl></div>
+</main></body></html>
