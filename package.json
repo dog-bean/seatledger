@@ -1,0 +1,20 @@
+{
+  "name": "seatledger",
+  "version": "0.1.0",
+  "description": "Replayable, receipt-backed enrollment planning for six synthetic cohorts",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/replay.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4"
+  }
+}
