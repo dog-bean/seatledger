@@ -1,0 +1,91 @@
+{
+  "asOf": "2027-03-10T12:00:00Z",
+  "sent": [
+    "S02:welcome",
+    "S03:welcome",
+    "S03:access",
+    "S03:week"
+  ],
+  "events": [
+    {
+      "id": "p1",
+      "seat": "S01",
+      "cohort": "Studio A",
+      "kind": "paid",
+      "at": "2027-03-01T09:00:00Z",
+      "start": "2027-03-20T12:00:00Z"
+    },
+    {
+      "id": "p2",
+      "seat": "S02",
+      "cohort": "Studio B",
+      "kind": "paid",
+      "at": "2027-03-01T09:00:00Z",
+      "start": "2027-03-17T12:00:00Z"
+    },
+    {
+      "id": "p3",
+      "seat": "S03",
+      "cohort": "Studio C",
+      "kind": "paid",
+      "at": "2027-03-01T09:00:00Z",
+      "start": "2027-03-11T12:00:00Z"
+    },
+    {
+      "id": "p4",
+      "seat": "S04",
+      "cohort": "Studio D",
+      "kind": "paid",
+      "at": "2027-03-01T09:00:00Z",
+      "start": "2027-03-18T12:00:00Z"
+    },
+    {
+      "id": "p5",
+      "seat": "S05",
+      "cohort": "Studio E",
+      "kind": "paid",
+      "at": "2027-03-11T09:00:00Z",
+      "start": "2027-03-12T12:00:00Z"
+    },
+    {
+      "id": "p6",
+      "seat": "S06",
+      "cohort": "Studio F",
+      "kind": "paid",
+      "at": "2027-03-01T09:00:00Z",
+      "start": "2027-03-10T12:00:00Z"
+    },
+    {
+      "id": "p1",
+      "seat": "S01",
+      "cohort": "Studio A",
+      "kind": "paid",
+      "at": "2027-03-01T09:00:00Z",
+      "start": "2027-03-20T12:00:00Z"
+    },
+    {
+      "id": "part-two",
+      "seat": "S01",
+      "cohort": "Studio A",
+      "kind": "paid",
+      "at": "2027-03-08T10:00:00Z",
+      "start": "2027-03-20T12:00:00Z"
+    },
+    {
+      "id": "late-payment",
+      "seat": "S04",
+      "cohort": "Studio D",
+      "kind": "paid",
+      "at": "2027-03-09T09:00:00Z",
+      "start": "2027-03-18T12:00:00Z"
+    },
+    {
+      "id": "cancel-4",
+      "seat": "S04",
+      "cohort": "Studio D",
+      "kind": "cancelled",
+      "at": "2027-03-02T10:00:00Z",
+      "start": "2027-03-18T12:00:00Z"
+    }
+  ]
+}
